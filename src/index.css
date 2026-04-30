@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 1. Global Reset & Base Styles */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 2. Custom Form Container */
+/* Using gap: 20px to give those pill-shaped boxes more breathing room */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 3. Animations */
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+  border-color: #ef4444 !important; /* Forces red border during shake */
+}
+
+/* Splash Screen Progress Bar Animations */
+@keyframes fill-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 60px 60px;
+  }
+}
+
+.animate-fill-move {
+  animation: fill-move 1.5s linear infinite;
+  background-size: 40px 40px;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-12deg);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* 4. Utilities */
+.progress-mask {
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+/* Ensure the input fields don't have their own default borders */
+input {
+  border: none !important;
+  background: transparent !important;
+  width: 100%;
+}
+
+/* This is the container for EACH individual input box */
+.input-box-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #e2e8f0; /* Light gray border */
+  border-radius: 16px; /* Pill shape */
+  padding: 14px 18px;
+  transition: all 0.2s ease;
+}
+
+.input-box-wrapper:focus-within {
+  border-color: #bc00b1;
+  box-shadow: 0 0 0 1px #bc00b1;
+}
+
+/* Style for when there is an error */
+.input-box-error {
+  border-color: #ef4444 !important;
+  background-color: #f65050;
+}
+
+.input-box-error:focus-within {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 1px #ef4444;
+}
+.onboarding-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background-color: #0a0d14 !important; /* Updated to match Success.tsx */
+  color: #ffffff !important;
+}
+
+/* HIGH VISIBILITY TEXT: Prevents any fading or transparency */
+.text-high-visibility {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.5); /* Optional: adds extra pop */
+}
+.bg-dark-primary {
+  background-color: #050a18 !important;
+  color: #ffffff !important;
+}
+
+/* Scrollable area for the Goals list */
+.scroll-container {
+  overflow-y: auto;
+  max-height: 50vh; /* Limits list height so button stays visible */
+  scrollbar-width: thin;
+  scrollbar-color: #bc00b1 transparent;
+}
+
+/* Ensure images don't push the button off-screen */
+.hero-image-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0; /* Critical for flexbox scrolling */
+}
+/* Force the dark background and ensure it covers the whole screen */
+.onboarding-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh; /* Keeps content within the phone screen */
+  background-color: #050a18 !important;
+  color: #ffffff !important;
+}
+.text-high-visibility {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+.bg-onboarding-dark {
+  background-color: #050a18 !important;
+}
+/* Change this section in your index.css */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Changed from height: 100vh */
+  width: 100%;
+  background-color: white;
+  position: relative;
+}
+
+/* REMOVE OR COMMENT OUT the max-width here */
+@media (min-width: 768px) {
+  .app-container {
+    /* max-width: 450px; <-- Remove this */
+    box-shadow: none;
+    border: none;
+  }
+}
+
+/* The middle part of your screens that should scroll */
+.scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 80px; /* Space so content doesn't hide behind icons */
+}
+
+/* For screens WITHOUT icons (Login, Signup), remove the bottom padding */
+.no-icons .scroll-content {
+  padding-bottom: 20px;
+}

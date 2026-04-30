@@ -1,0 +1,14 @@
+/* --- App.css Layout Reset --- */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background-color: #ffffff; /* Use pure white for that clean look */
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  /* Remove min-height: 100vh here if it's forcing the center */
+}
