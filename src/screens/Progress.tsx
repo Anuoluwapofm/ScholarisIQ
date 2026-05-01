@@ -13,38 +13,39 @@ const Progress = ({ setView }: ProgressProps) => {
   const circumference = 502.65;
 
   // 1. BACKEND HANDLE PROGRESS FUNCTION
-  const fetchProgress = async () => {
-    try {
-      const token = localStorage.getItem("scholaris_token");
-      const response = await fetch(
-        "https://scholarisiq.onrender.com/api/user/progress",
-        {
-          method: "GET", // Getting data uses GET
-          headers: {
-            Authorization: `Bearer ${token}`, // Secure the request
-            "Content-Type": "application/json",
-          },
-        },
-      );
 
-      const result = await response.json();
-      if (response.ok) {
-        setStats({
-          xp: result.xpThisWeek || 0,
-          tasks: result.tasksCompleted || 0,
-        });
-      }
-    } catch (error) {
-      console.error("Failed to load progress:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  // 1. Move the function INSIDE the useEffect to satisfy the linter
   useEffect(() => {
-    fetchProgress();
-  }, []);
+    const fetchProgress = async () => {
+      try {
+        const token = localStorage.getItem("scholaris_token");
+        const response = await fetch(
+          "https://scholarisiq.onrender.com/api/user/progress",
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+          },
+        );
 
+        const result = await response.json();
+        if (response.ok) {
+          setStats({
+            xp: result.xpThisWeek || 0,
+            tasks: result.tasksCompleted || 0,
+          });
+        }
+      } catch (error) {
+        console.error("Failed to load progress:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProgress();
+  }, []); // The empty array stays here
   // Calculate dynamic ring progress (e.g., 2000 XP goal)
   const percentage = Math.min((stats.xp / 2000) * 100, 100);
   const strokeDashoffset = circumference - (circumference * percentage) / 100;
