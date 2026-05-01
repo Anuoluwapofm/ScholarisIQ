@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+
 import Splash from "./screens/Splash";
 import Landing from "./screens/Landing";
 import SignUp from "./screens/SignUp";
